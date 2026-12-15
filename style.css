@@ -1,6 +1,6 @@
-@font-face{font-family:Inter;font-weight:100 900;src:url(inter.woff2)}
-@font-face{font-family:Jet;font-weight:100 800;src:url(jetbrains-mono.woff2)}
-@font-face{font-family:Anton;src:url(anton.woff2)}
+@font-face{font-display:swap;font-family:Inter;font-weight:100 900;src:url(inter.woff2)}
+@font-face{font-display:swap;font-family:Jet;font-weight:100 800;src:url(jetbrains-mono.woff2)}
+@font-face{font-display:swap;font-family:Anton;src:url(anton.woff2)}
 *{box-sizing:border-box}
 :root{--ink:#101013;--yellow:#ffda19;--red:#ec2635;--line:3px solid var(--ink)}
 body{margin:0;background:radial-gradient(#17130a17 1px,transparent 1.2px) 0 0/6px 6px,#f4f1e8;color:var(--ink);font:16px Inter,sans-serif}
