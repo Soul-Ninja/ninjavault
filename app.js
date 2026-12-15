@@ -8,7 +8,8 @@ const paths = {
  lock:'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 15v2',
  arrow:'M4 12h16m-6-6 6 6-6 6'
 };
-document.querySelectorAll('i').forEach(icon => {
+document.querySelectorAll('i[data-icon]').forEach(icon => {
+ if (!Object.hasOwn(paths, icon.dataset.icon)) return;
  icon.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="'+paths[icon.dataset.icon]+'"/></svg>';
 });
 
