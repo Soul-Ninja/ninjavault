@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open-Source Codebase Pack · Graphify</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<header><div><span class="brand"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1H22L14 10H21L4 24L10 14H3Z"/></svg></i>Graphify</span><a href="https://x.com/S0UL_N1NJA"><i data-icon="x"></i>@S0UL_N1NJA ↗</a></div></header>
+<main>
+<section id="locked">
+<div class="hero">
+<img src="hero-1440.webp" srcset="hero-720.webp 720w, hero-1440.webp 1440w" sizes="(max-width: 800px) min(92vw, 560px), min(52vw, 640px)" fetchpriority="high" alt="">
+<div class="intro">
+<strong>FREE DEV PACK</strong>
+<h1>Understand Any<br>Big Repo <em>in Minutes</em></h1>
+<p>Turn massive open-source codebases into a visual knowledge graph before your first PR.</p></div></div><div class="panels"><div class="inside">
+<h2>What's inside</h2>
+<ul>
+<li><i data-icon="terminal"></i>Graphify Setup &amp; CLI Guide</li>
+<li><i data-icon="map"></i>First-PR Architecture Map Prompt</li>
+<li><i data-icon="list"></i>Codebase Contributor Checklist</li>
+</ul></div>
+<form novalidate><h2>Unlock the pack</h2>
+<div class="step"><b id="one">1</b><a id="follow" class="button" href="https://x.com/intent/follow?screen_name=S0UL_N1NJA" target="_blank" rel="noopener"><i data-icon="x"></i> Follow @S0UL_N1NJA on X</a></div>
+<div class="step"><b>2</b><div class="field"><input id="post" aria-label="X post link" aria-describedby="error" placeholder="Paste the X post link here" inputmode="url" autocapitalize="none" spellcheck="false" enterkeyhint="go" autocomplete="off"><button type="button" id="paste"><i data-icon="clip"></i>Paste</button></div></div>
+<div id="error" role="alert"></div>
+<button class="primary"><i data-icon="lock"></i>Unlock Pack <i data-icon="arrow"></i></button>
+</form></div>
+</section>
+<section hidden id="pack">
+<strong>✓ Pack Unlocked</strong>
+<h1 tabindex="-1">Open-Source<br>Codebase Pack</h1>
+<div class="summary"><div>01 / Map<br><small>Run Graphify</small></div><div>02 / Explore<br><small>Use the prompt</small></div></div>
+<a class="resource" href="https://github.com/Graphify-Labs/graphify" target="_blank" rel="noopener">Graphify on GitHub ↗<small>Graphify groups related files and symbols into clusters so you can trace connections across the repo.</small></a>
+<h2>Quickstart · Claude Code</h2>
+<ol><li>Install in a Python virtual environment<code>pip install graphifyy</code></li><li>Set up the Claude Code skill in your terminal<code>graphify install</code></li><li>Start Claude Code in the repo and run<code>/graphify .</code></li></ol>
+<h3>Open-Source Contributor Prompt</h3>
+<pre id="prompt">Use the Graphify output in graphify-out/ and verify each finding against the source. Help me plan my first PR.
+
+1. Map the main clusters and entry points. Cite files and symbols.
+2. Trace one user action from input through processing to output. Show the calls and data passed between modules.
+3. Suggest three good-first-issue targets. For each, give scope, likely files, risks and a test command. Link verified open issues if available. Label unverified ideas clearly.
+4. Recommend the smallest change and outline a PR plan. Flag uncertainty and wait before editing.</pre>
+<button id="copy" aria-live="polite">Copy Prompt</button>
+<h3>Codebase Contributor Checklist</h3>
+<label><input type="checkbox"> Read CONTRIBUTING.md and issue guidelines</label>
+<label><input type="checkbox"> Reproduce the issue and run baseline tests</label>
+<label><input type="checkbox"> Add a regression test and verify the fix</label>
+<label><input type="checkbox"> Review the diff and link the issue in your PR</label>
+<a class="primary" href="https://x.com/S0UL_N1NJA">More dev &amp; AI skills on X → @S0UL_N1NJA</a>
+</section>
+</main>
+<footer><a href="https://x.com/S0UL_N1NJA">@S0UL_N1NJA ↗</a></footer>
+<script src="app.js"></script>
+</body></html>
+
+
+
