@@ -1,0 +1,8 @@
+name = "ninjavault"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "EVENTS"
+database_name = "ninjavault-events"
+database_id = "c98d4d2d-0b06-4f1c-9dfc-92e46228f6a2"

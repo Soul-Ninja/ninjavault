@@ -12,6 +12,25 @@ document.querySelectorAll('i').forEach(icon => {
  icon.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="'+paths[icon.dataset.icon]+'"/></svg>';
 });
 
+const tracked = new Set();
+async function trackOnce(event) {
+  if (location.origin !== 'https://ninjavault.pages.dev' || tracked.has(event)) return;
+  const storageKey = 'nv:event:' + event;
+  try { if (localStorage.getItem(storageKey)) return; } catch {}
+  tracked.add(event);
+  try {
+    const response = await fetch('/api/event', {
+      method: 'POST', credentials: 'omit', keepalive: true,
+      headers: {
+        'X-Pack-Event': event,
+        'X-Pack-Source': location.pathname === '/x' ? 'x' : 'other'
+      }
+    });
+    if (response.status !== 204) { tracked.delete(event); return; }
+    try { localStorage.setItem(storageKey, '1'); } catch {}
+  } catch { tracked.delete(event); }
+}
+
 const key = 'graphify-pack-unlocked';
 const post = $('#post');
 const error = $('#error');
@@ -29,6 +48,7 @@ function showPack(animate = false) {
 try { if(localStorage.getItem(key)==='yes') showPack(); } catch {}
 $('#follow').onclick = () => {
  followed = true;
+ trackOnce('follow_click');
  $('#one').textContent = '✓';
  $('#one').className = 'done';
  error.textContent = '';
@@ -62,11 +82,13 @@ $('form').onsubmit = event => {
  } else {
    try { localStorage.setItem(key,'yes'); } catch {}
    showPack(true);
+   trackOnce('pack_unlock');
  }
 };
 $('#copy').onclick = async function() {
  try {
    await navigator.clipboard.writeText($('#prompt').textContent);
+   trackOnce('prompt_copy');
    this.textContent = 'Copied ✓';
  } catch {
    const range = document.createRange();
